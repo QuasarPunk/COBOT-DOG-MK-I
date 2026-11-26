@@ -1,0 +1,27 @@
+# Archivos generados por Arduino IDE / PlatformIO
+build/
+.pio/
+.pioenvs/
+.piolibdeps/
+*.elf
+*.hex
+*.bin
+*.o
+*.a
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+*~
+.vscode/
+.idea/
+
+# Datos locales y credenciales
+*.local
+secrets.h
+secrets.*
+.env
