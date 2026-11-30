@@ -1,6 +1,8 @@
-# Conexiones eléctricas
+# Conexiones eléctricas — Configuración A (Arduino UNO)
 
-Esta guía describe las conexiones según el **firmware conservado**, el manual técnico incluido y la guía de montaje original. No es un esquema eléctrico nuevo: las tablas se construyeron con documentación ya disponible y deben verificarse físicamente antes de alimentar el robot.
+Esta guía describe la **Configuración A: diseño original con Arduino UNO**, según el **firmware conservado**, el manual técnico incluido y la guía de montaje original. No es un esquema eléctrico nuevo: las tablas se construyeron con documentación ya disponible y deben verificarse físicamente antes de alimentar el robot.
+
+> La Configuración B con Arduino Nano y alimentación unificada tiene su propia guía en [conexiones-arduino-nano.md](conexiones-arduino-nano.md). Los planos y fotografías originales de esta guía corresponden al UNO y no deben atribuirse a la variante Nano.
 
 ## 1. Principios generales
 
@@ -10,6 +12,8 @@ Esta guía describe las conexiones según el **firmware conservado**, el manual 
 - Los positivos de las dos fuentes permanecen separados.
 - El bus I2C usa `SDA` y `SCL`; el HC-SR04 usa pines digitales independientes.
 - Usar una fuente cerrada y aislada de la red eléctrica.
+
+Estos principios corresponden a la Configuración A. En la Configuración B, los positivos comparten el origen de una única fuente regulada mediante ramas independientes; consulta [alimentacion-electrica.md](alimentacion-electrica.md).
 
 ## 2. Arduino UNO y PCA9685 (I2C)
 
@@ -38,7 +42,7 @@ I2C es un protocolo de comunicación serial con dos señales: una de datos (`SDA
 | V+ | Potencia de los servomotores | Fuente externa 5 V / 3 A |
 | GND | Referencia común | Arduino y fuente externa |
 
-**No unir V+ con VCC ni con el pin 5 V del Arduino mientras se alimenta por USB.** El PCA9685 no amplifica la corriente de VCC hacia V+: son dominios distintos que solo comparten masa.
+**En la Configuración A, no unir V+ con VCC ni con el pin 5 V del Arduino mientras se alimenta por USB.** El PCA9685 no amplifica la corriente de VCC hacia V+: son dominios distintos que solo comparten masa. En la Configuración B ambos reciben 5 V de una fuente única por ramas separadas; ver [conexiones-arduino-nano.md](conexiones-arduino-nano.md).
 
 ## 4. Sensor HC-SR04
 
@@ -127,3 +131,10 @@ Antes de aplicar alimentación:
 - [ ] Usar conductores de sección suficiente para la corriente de cuatro servos.
 
 Si aparece zumbido persistente, calentamiento, reinicios o caída de tensión, apaga inmediatamente y revisa la alimentación y posibles bloqueos mecánicos.
+
+## 9. Documentación relacionada
+
+- [Conexiones para Arduino Nano](conexiones-arduino-nano.md): tablas exactas de la Configuración B.
+- [Alimentación eléctrica](alimentacion-electrica.md): distribución en paralelo, capacitores y seguridad.
+- [Comparativa UNO / Nano](comparativa-uno-nano.md): diferencias entre configuraciones y compatibilidad del firmware.
+- [Protocolo de pruebas](protocolo-pruebas.md): registro pendiente de validación física.

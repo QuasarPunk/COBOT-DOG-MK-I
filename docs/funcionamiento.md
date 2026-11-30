@@ -12,6 +12,31 @@ El firmware principal está en [`firmware/COBOT_DOG/COBOT_DOG.ino`](../firmware/
 
 Instalación: **Arduino IDE → Herramientas → Administrar bibliotecas…**, buscar `Adafruit PWM Servo Driver Library` e instalar también `Adafruit BusIO` cuando se solicite.
 
+## Compatibilidad con Arduino Nano clásico
+
+El mismo sketch es compatible en principio con la Configuración B: se conservan `A4`/`A5` para I2C, `D4`/`D5` para el HC-SR04, la dirección `0x40`, los canales 0–3, las bibliotecas, la frecuencia de 50 Hz y los algoritmos de movimiento y detección de obstáculos. No es necesario duplicar el firmware ni modificar su comportamiento sin autorización.
+
+| Elemento del sketch | Valor conservado |
+|---|---|
+| Instancia del PCA9685 | `Adafruit_PWMServoDriver pca(0x40)` |
+| Pines del sensor | `trigPin = 4`, `echoPin = 5` |
+| Frecuencia PWM | `pca.setPWMFreq(50)` |
+| Canales | FL 0, FR 1, BL 2, BR 3 |
+| Monitor serie | 9600 baudios |
+| Estado inicial | `SOLO_CALIBRAR = true` |
+
+La compatibilidad indicada es documental: la compilación y la operación física en Nano siguen pendientes de verificación.
+
+### Configuración en Arduino IDE para Nano
+
+1. Seleccionar **Placa: Arduino Nano**.
+2. Seleccionar **Procesador: ATmega328P**.
+3. Seleccionar el **Puerto** correspondiente al dispositivo conectado.
+4. Si la carga falla en una placa antigua o clonada, probar **ATmega328P (Old Bootloader)**.
+5. Aislar la alimentación externa del Nano y la rama de potencia de los servos antes de programar por USB.
+
+La comparación completa está en [comparativa-uno-nano.md](comparativa-uno-nano.md) y las conexiones exactas en [conexiones-arduino-nano.md](conexiones-arduino-nano.md).
+
 ## Estructura del sketch
 
 | Bloque | Elementos | Función |

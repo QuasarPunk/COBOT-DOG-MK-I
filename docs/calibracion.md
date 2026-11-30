@@ -18,9 +18,9 @@ El firmware no limita el resultado a 60–120°. Limita el ángulo a 0–180° y
 
 ## 2. Centrar los servomotores
 
-1. Cablear según [conexiones.md](conexiones.md) con las patas desacopladas.
-2. Cargar el sketch con `SOLO_CALIBRAR = true`.
-3. Conectar USB y después la fuente de servos.
+1. Cablear según la configuración elegida: [conexiones.md](conexiones.md) para UNO o [conexiones-arduino-nano.md](conexiones-arduino-nano.md) para Nano, con las patas desacopladas.
+2. Cargar el sketch con `SOLO_CALIBRAR = true`, aislando las ramas externas antes de conectar el USB en la Configuración B.
+3. En la Configuración A, conectar USB y después la fuente de servos. En la B, programar por USB con las ramas externas aisladas, desconectar el USB y restablecer la fuente única.
 4. Comprobar que los cuatro ejes adoptan una posición intermedia estable.
 5. Apagar antes de acoplar las patas en posición neutra.
 6. Suspender el robot y revisar visualmente cada pata.
